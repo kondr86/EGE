@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Библиотека ipaddress - Работа с IP-адресами</title>
+    <link rel="stylesheet" href="../../assets/css/style.css">
+    <link rel="stylesheet" href="../../assets/css/prism.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1><span class="emoji">🌐</span>Библиотека ipaddress</h1>
+        <p>Работа с IP-адресами и сетевыми адресами в Python</p>
+    </header>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#intro">📝 Введение</a></li>
+            <li><a href="#ipv4">🎯 IPv4 адреса</a></li>
+            <li><a href="#ipv6">🎯 IPv6 адреса</a></li>
+            <li><a href="#networks">🎯 Сетевые адреса</a></li>
+            <li><a href="#examples">💡 Примеры использования</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section id="intro" class="section">
+            <h2><span class="emoji">📝</span>Введение в ipaddress</h2>
+
+            <p>Библиотека <strong>ipaddress</strong> (встроенная с Python 3.3) предоставляет удобный способ для работы с IP-адресами и сетевыми адресами. Она позволяет создавать, проверять и анализировать как IPv4, так и IPv6 адреса.</p>
+
+            <div class="success">
+                <strong>💡 Основной модуль:</strong> 
+                <div class="pre-code">
+<pre><code class="language-python">import ipaddress</code></pre>
+                </div>
+            </div>
+
+            <h3>Основные классы библиотеки:</h3>
+            <ul>
+                <li><strong>IPv4Address</strong> — работа с IPv4 адресами</li>
+                <li><strong>IPv6Address</strong> — работа с IPv6 адресами</li>
+                <li><strong>IPv4Network</strong> — работа с IPv4 сетями</li>
+                <li><strong>IPv6Network</strong> — работа с IPv6 сетями</li>
+                <li><strong>ip_address()</strong> — функция для создания любого типа адреса</li>
+                <li><strong>ip_network()</strong> — функция для создания любого типа сети</li>
+            </ul>
+        </section>
+
+        <section id="ipv4" class="section">
+            <h2><span class="emoji">🎯</span>Работа с IPv4 адресами</h2>
+
+            <h3>Создание IPv4 адреса</h3>
+
+            <div class="task-card">
+                <h4>Примеры создания IPv4 адреса:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+# Способ 1: IPv4Address
+addr1 = ipaddress.IPv4Address('192.168.1.1')
+print(addr1)
+
+# Способ 2: ip_address
+addr2 = ipaddress.ip_address('192.168.1.1')
+print(addr2)
+
+# Способ 3: IPv4Address с числом
+addr3 = ipaddress.IPv4Address(3232235777)
+print(addr3)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Основные операции с IPv4</h3>
+
+            <div class="task-card">
+                <h4>Проверка и работа с адресами:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+addr = ipaddress.IPv4Address('192.168.1.1')
+
+# Проверка типа адреса
+print(f"Приватный адрес: {addr.is_private}")      # True
+print(f"Multicast: {addr.is_multicast}")           # False
+print(f"Зарезервированный: {addr.is_reserved}")    # False
+print(f"Broadcast: {addr.is_network_address}")     # False
+
+# Получение информации об адресе
+print(f"Версия: {addr.version}")                   # 4
+print(f"Максимальный префиксная длина: {addr.max_prefixlen}")  # 32
+
+# Преобразование в разные форматы
+print(f"Как строка: {str(addr)}")                  # '192.168.1.1'
+print(f"Как целое число: {int(addr)}")             # 3232235777
+print(f"Пакетный формат: {addr.packed}")           # b'\xc0\xa8\x01\x01'</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Навигация по адресам</h3>
+
+            <div class="task-card">
+                <h4>Переход к соседним адресам:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+addr = ipaddress.IPv4Address('192.168.1.5')
+
+# Следующий адрес
+next_addr = addr + 1
+print(f"Следующий: {next_addr}")                   # 192.168.1.6
+
+# Предыдущий адрес
+prev_addr = addr - 1
+print(f"Предыдущий: {prev_addr}")                  # 192.168.1.4
+
+# Можно складывать и вычитать на числа
+print(f"Плюс 10: {addr + 10}")                     # 192.168.1.15
+print(f"Минус 5: {addr - 5}")                      # 192.168.0.256 (ошибка!)</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ipv6" class="section">
+            <h2><span class="emoji">🎯</span>Работа с IPv6 адресами</h2>
+
+            <h3>Создание IPv6 адреса</h3>
+
+            <div class="task-card">
+                <h4>Примеры создания IPv6 адреса:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+# Способ 1: IPv6Address
+addr1 = ipaddress.IPv6Address('2001:0db8:0000:0000:0000:0000:0000:0001')
+print(addr1)
+
+# Способ 2: Сокращённая форма
+addr2 = ipaddress.IPv6Address('2001:db8::1')
+print(addr2)
+
+# Способ 3: ip_address с автоматическим определением типа
+addr3 = ipaddress.ip_address('2001:db8::1')
+print(addr3)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Свойства IPv6 адресов</h3>
+
+            <div class="task-card">
+                <h4>Работа с IPv6:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+addr = ipaddress.IPv6Address('2001:db8::1')
+
+# Версия и информация
+print(f"Версия: {addr.version}")                   # 6
+print(f"Максимальная префиксная длина: {addr.max_prefixlen}")  # 128
+
+# Проверка типов адреса
+print(f"Зарезервированный: {addr.is_reserved}")    # False
+print(f"Приватный: {addr.is_private}")             # False
+print(f"Link-local: {addr.is_link_local}")         # False
+
+# Форматы представления
+print(f"Развёрнутая форма: {addr.exploded}")
+print(f"Сокращённая форма: {addr.compressed}")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="networks" class="section">
+            <h2><span class="emoji">🎯</span>Работа с сетевыми адресами</h2>
+
+            <h3>Создание сети</h3>
+
+            <div class="task-card">
+                <h4>Создание и работа с сетями:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+# Создание сети IPv4
+net = ipaddress.IPv4Network('192.168.1.0/24')
+print(f"Сеть: {net}")
+print(f"Адрес сети: {net.network_address}")         # 192.168.1.0
+print(f"Broadcast адрес: {net.broadcast_address}")  # 192.168.1.255
+print(f"Маска сети: {net.netmask}")                 # 255.255.255.0
+print(f"Размер сети: {net.num_addresses}")          # 256
+
+# Создание сети IPv6
+net6 = ipaddress.IPv6Network('2001:db8::/32')
+print(f"IPv6 сеть: {net6}")
+print(f"Размер IPv6 сети: {net6.num_addresses}")    # 79228162514264337593543950336</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Проверка принадлежности адреса сети</h3>
+
+            <div class="task-card">
+                <h4>Проверка адреса в сети:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+net = ipaddress.IPv4Network('192.168.1.0/24')
+addr1 = ipaddress.IPv4Address('192.168.1.100')
+addr2 = ipaddress.IPv4Address('192.168.2.100')
+
+# Проверка принадлежности
+print(f"192.168.1.100 в сети: {addr1 in net}")     # True
+print(f"192.168.2.100 в сети: {addr2 in net}")     # False
+
+# Проверка overlapping сетей
+net1 = ipaddress.IPv4Network('192.168.1.0/24')
+net2 = ipaddress.IPv4Network('192.168.1.128/25')
+
+print(f"Пересекаются: {net2.subnet_of(net1)}")     # True
+print(f"Содержит: {net1.supernet_of(net2)}")       # True</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Итерирование по адресам сети</h3>
+
+            <div class="task-card">
+                <h4>Получение всех адресов в сети:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+net = ipaddress.IPv4Network('192.168.1.0/30')  # Маленькая сеть (4 адреса)
+
+# Итерирование со всеми адресами (включая broadcast)
+for addr in net:
+    print(addr)
+
+# 192.168.1.0
+# 192.168.1.1
+# 192.168.1.2
+# 192.168.1.3
+
+# Итерирование только с хостами (исключая сеть и broadcast)
+for addr in net.hosts():
+    print(addr)
+
+# 192.168.1.1
+# 192.168.1.2
+
+# Получение отдельных адресов
+print(f"Первый хост: {list(net.hosts())[0]}")
+print(f"Количество хостов: {net.num_addresses - 2}")  # Исключаем сеть и broadcast</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Разделение сети на подсети</h3>
+
+            <div class="task-card">
+                <h4>Создание подсетей:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+net = ipaddress.IPv4Network('192.168.0.0/24')
+
+# Разделение на подсети с префиксом /26 (4 подсети)
+subnets = list(net.subnets(new_prefix=26))
+for subnet in subnets:
+    print(subnet)
+
+# 192.168.0.0/26
+# 192.168.0.64/26
+# 192.168.0.128/26
+# 192.168.0.192/26
+
+# Разделение на 8 подсетей
+subnets = list(net.subnets(prefixlen_diff=3))
+print(f"Подсетей создано: {len(subnets)}")</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="examples" class="section">
+            <h2><span class="emoji">💡</span>Примеры использования</h2>
+
+            <h3>Пример 1: Проверка валидности IP-адреса</h3>
+
+            <div class="task-card">
+                <h4>Функция для проверки адреса:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+def is_valid_ip(ip_string):
+    try:
+        ip = ipaddress.ip_address(ip_string)
+        return True, ip.version
+    except ValueError:
+        return False, None
+
+# Тестирование
+print(is_valid_ip('192.168.1.1'))        # (True, 4)
+print(is_valid_ip('2001:db8::1'))        # (True, 6)
+print(is_valid_ip('999.999.999.999'))    # (False, None)
+print(is_valid_ip('hello'))              # (False, None)</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Пример 2: Анализ приватных адресов</h3>
+
+            <div class="task-card">
+                <h4>Функция для работы с приватными адресами:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+def analyze_ip(ip_string):
+    addr = ipaddress.ip_address(ip_string)
+    
+    info = {
+        'address': str(addr),
+        'version': f"IPv{addr.version}",
+        'is_private': addr.is_private,
+        'is_multicast': addr.is_multicast,
+        'is_reserved': addr.is_reserved,
+    }
+    
+    return info
+
+# Тестирование
+print(analyze_ip('192.168.1.1'))         # Приватный IPv4
+print(analyze_ip('8.8.8.8'))             # Публичный IPv4
+print(analyze_ip('224.0.0.1'))           # Multicast
+print(analyze_ip('::1'))                 # IPv6 localhost</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Пример 3: Проверка адреса в сетевом диапазоне</h3>
+
+            <div class="task-card">
+                <h4>Функция для проверки адреса в диапазоне:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+def is_in_network(ip_string, network_string):
+    try:
+        ip = ipaddress.ip_address(ip_string)
+        network = ipaddress.ip_network(network_string, strict=False)
+        return ip in network
+    except ValueError:
+        return False
+
+# Тестирование
+print(is_in_network('192.168.1.50', '192.168.0.0/16'))    # True
+print(is_in_network('10.0.0.5', '192.168.0.0/16'))        # False
+print(is_in_network('2001:db8::50', '2001:db8::/32'))     # True</code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Пример 4: Генерация хостов в подсети</h3>
+
+            <div class="task-card">
+                <h4>Функция для получения хостов:</h4>
+                <div class="solution">
+                    <div class="pre-code">
+<pre class="line-numbers match-braces" data-download-link><code class="language-python">import ipaddress
+
+def get_hosts_in_network(network_string):
+    network = ipaddress.ip_network(network_string, strict=False)
+    
+    if network.version == 4 and network.num_addresses > 2:
+        return [addr for addr in network.hosts()]
+    else:
+        return list(network)
+
+# Тестирование
+hosts = get_hosts_in_network('192.168.1.0/30')
+print(f"Хосты: {hosts}")  
+# Хосты: [IPv4Address('192.168.1.1'), IPv4Address('192.168.1.2')]</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <a href="#" id="backToTop" class="back-to-top" title="Вернуться в начало">↑</a>
+</div>
+
+<style>
+    .back-to-top {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #3498db;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        font-size: 24px;
+        text-decoration: none;
+        cursor: pointer;
+        z-index: 999;
+        transition: all 0.3s ease;
+    }
+
+    .back-to-top.visible {
+        display: block;
+    }
+
+    .back-to-top:hover {
+        background: #2980b9;
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    code {
+        font-family: 'Courier New', monospace;
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+    }
+
+    .section ul {
+        margin-left: 20px;
+        margin-top: 10px;
+    }
+
+    .section ul li {
+        margin-bottom: 8px;
+        line-height: 1.7;
+    }
+
+    .pre-code {
+        margin: 15px 0;
+    }
+</style>
+
+<script>
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav a');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.style.background = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = '#3498db';
+            }
+        });
+    });
+</script>
+<script src="../../assets/js/prism.js"></script>
+</body>
+</html>
