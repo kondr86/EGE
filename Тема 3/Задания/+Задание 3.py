@@ -1,4 +1,4 @@
-answer = ...
+answer = 241080
 #
 
 from tests.conftest import result_register
